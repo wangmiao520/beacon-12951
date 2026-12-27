@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06232e">
+<title>雾港引航　/　BEACON</title>
+<link rel="stylesheet" href="cover.css">
+</head><body>
+<svg width="0" height="0" aria-hidden="true" class="svg">
+<defs>
+ <symbol id="mark" viewBox="0 0 46 46"><path d="M16 38h15M17 34l2-15h9l2 15M17 16h13l-6.5-8Z M20 15v4h7v-4M16 24l13 5M3 13l9 2m-9 5 9-2m31-5-9 2m9 5-9-2M6 39l5-2m24 0 5 2"/></symbol>
+ <symbol id="undoI" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h9C22 10 23 20 13 20h-2"/></symbol>
+ <symbol id="restartI" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.4 8.4 0 1 1 0 7"/></symbol>
+ <symbol id="cameraI" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4m-10 0H3v-4"/><circle cx="12" cy="12" r="4.5"/></symbol>
+ <symbol id="askI" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9.2 9a2.8 2.8 0 1 1 4.2 2.5c-1.2.7-1.4 1-1.4 2.1M12 17h.01"/></symbol>
+ <symbol id="hintI" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8ZM10 21h4M12 16v-4"/></symbol>
+ <symbol id="nextI" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="lampI" viewBox="0 0 24 24"><path d="M11 2h2l2 6v5l4 5h-14l4-5V8ZM5 8l-2-1m16 1 2-1M6 21h12M9 9h6"/></symbol>
+</defs></svg>
+<main id="harbor">
+<canvas id="water" tabindex="0" aria-label="三维航道。拖动旋转，滚轮缩放。按数字键转动对应的镜塔"></canvas>
+<div class="shade"></div>
+<header>
+ <div class="brand"><svg><use href="#mark"/></svg><div><h1>雾港引航</h1><small>BEACON</small></div></div>
+ <nav id="route" aria-label="航图"><button data-level="0"><b>01</b><span>双岬湾</span></button><button data-level="1"><b>02</b><span>旧航道</span></button><button data-level="2"><b>03</b><span>回声环礁</span></button></nav>
+ <div class="aside"><button id="home" title="视角回正 · Home" aria-label="视角回正"><svg><use href="#cameraI"/></svg></button><button id="help" aria-label="航行指南" title="航行指南"><svg><use href="#askI"/></svg></button></div>
+</header>
+<div id="pins" aria-label="转动镜塔"></div>
+<div id="target">接收船</div>
+<div id="bottom">
+ <div class="metric"><svg><use href="#lampI"/></svg><span>浮标</span><b id="lit">0 / 2</b><i></i><span>步数</span><b id="moves">0</b></div>
+ <div class="notes">
+   <div id="status" role="status"></div>
+   <small id="clue">点击镜塔转向　·　拖动海面环视</small>
+ </div>
+ <div class="actions">
+  <button id="undo" title="撤销 · Z"><svg><use href="#undoI"/></svg><span>撤销</span></button>
+  <button id="reset" title="重来 · R"><svg><use href="#restartI"/></svg><span>重来</span></button>
+  <button id="hint" title="提示 · H"><svg><use href="#hintI"/></svg><span>提示</span></button>
+ </div>
+</div>
+<div id="success" hidden><div><small id="medal"></small><strong id="thanks"></strong></div><button id="next">下一程</button></div>
+<div id="loading">正在点亮灯塔…</div>
+</main>
+<dialog id="guide">
+ <form method="dialog">
+ <small>BEACON　/　航行指南</small>
+ <h2>把灯光送到船上</h2>
+ <p>让同一束光经过所有浮标，最后照到接收船。青色浮标还没点亮，橙色浮标已点亮。改道后熄灭的浮标需要重新照亮。</p>
+ <div class="modes"><div><b>╱</b>左斜</div><div><b>╲</b>右斜</div><div><b>⇧</b>抬起直通</div></div>
+ <p>点击镜子或它的编号，按上图顺序循环。斜镜可从两面反射，光线也可以从不同方向两次经过同一座塔。抬起时保持原方向。</p>
+ <p>拖动海面或按方向键环视，双指或滚轮缩放。Home 回正，数字键转镜，Z 撤销，R 重来，H 提示。三张航图可直接切换，各自保留进度，刷新后重置。</p>
+ <button autofocus>返回航道</button>
+ </form>
+</dialog>
+<script src="../vendor/three.min.js"></script><script src="../charts/bay.js"></script>
+<script src="route.js"></script><script src="craft.js"></script><script src="sea.js"></script><script src="harbor.js"></script><script src="watch.js"></script>
+</body></html>
